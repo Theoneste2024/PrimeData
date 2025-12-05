@@ -1,0 +1,80 @@
+# ==============================
+# Project Dependencies Overview
+# ==============================
+# This file lists all Python packages required for the Django web application.
+# It includes frameworks, database drivers, data analysis tools, and visualization libraries.
+# Install using:  pip install -r requirements.txt
+
+# ------------------------------
+# Core Web Framework & Utilities
+# ------------------------------
+Django==5.2.1                 # Main web framework for building the application
+asgiref==3.8.1                # ASGI utilities required by Django
+sqlparse==0.5.3               # SQL parsing library used internally by Django
+typing_extensions==4.12.2     # Backport of new typing features for compatibility
+
+# ------------------------------
+# Database & Connectivity
+# ------------------------------
+mysqlclient==2.2.7            # MySQL database adapter for Python/Django
+
+# ------------------------------
+# Networking & HTTP Requests
+# ------------------------------
+aiohttp==3.12.0               # Asynchronous HTTP client/server framework
+aiohappyeyeballs==2.6.1       # Enhances connection reliability for aiohttp
+aiosignal==1.3.2              # Signal management for async libraries
+frozenlist==1.6.0             # Immutable list helper for async operations
+multidict==6.4.4              # Multi-value dictionary for HTTP headers/queries
+yarl==1.20.0                  # URL handling library (used by aiohttp)
+requests==2.32.3              # Simple HTTP requests library
+urllib3==2.4.0                # Underlying HTTP library used by requests
+idna==3.10                    # Internationalized domain name support
+charset-normalizer==3.4.2     # Character encoding detection for HTTP responses
+certifi==2025.4.26            # SSL certificate validation
+
+# ------------------------------
+# Data Processing & Analysis
+# ------------------------------
+numpy==2.2.5                  # Numerical computing and array manipulation
+pandas==2.2.3                 # Data analysis and manipulation toolkit
+python-dateutil==2.9.0.post0  # Date and time parsing utilities
+pytz==2025.2                  # Time zone definitions
+tzdata==2025.2                # Time zone data for systems without OS tzdata
+
+# ------------------------------
+# Data Visualization & Mapping
+# ------------------------------
+matplotlib==3.10.3            # Plotting and visualization library
+seaborn==0.13.2               # High-level statistical data visualization
+contourpy==1.3.2              # Contour generation for matplotlib
+cycler==0.12.1                # Helper for color/line cycling in plots
+fonttools==4.58.0             # Font management for matplotlib
+kiwisolver==1.4.8             # Constraint solver for layout management
+pyparsing==3.2.3              # Text parsing for plot configuration
+folium==0.19.6                # Interactive maps built on Leaflet.js
+branca==0.8.1                 # HTML/JS utilities for folium maps
+xyzservices==2025.4.0         # Tile and map service providers for folium
+
+# ------------------------------
+# File, Document & Image Handling
+# ------------------------------
+pillow==11.0.0                # Image processing (used in Django & matplotlib)
+python-docx==1.1.2            # Create and modify Word (.docx) documents
+lxml==5.4.0                   # XML and HTML processing library
+MarkupSafe==3.0.2             # Safely handle HTML markup in templates
+Jinja2==3.1.6                 # Template engine (used by folium and others)
+
+# ------------------------------
+# Miscellaneous Utilities
+# ------------------------------
+attrs==25.3.0                 # Lightweight attribute management for classes
+colorama==0.4.6               # Cross-platform colored terminal text
+packaging==25.0               # Version and dependency handling
+propcache==0.3.1              # Simple caching for properties
+six==1.17.0                   # Python 2/3 compatibility layer
+tqdm==4.67.1                  # Progress bar for loops and scripts
+
+# ==============================
+# End of requirements.txt
+# ==============================

@@ -1,0 +1,104 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- FULL PAGE BACKGROUND -->
+    <!-- Overlay for readability -->
+    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+
+    <!-- CONTENT ON TOP -->
+    <div class="relative max-w-6xl mx-auto px-4 py-12 flex flex-col gap-12 text-white">
+
+        <!-- Moving welcome text -->
+        <div class="w-full overflow-hidden mb-8">
+            <div class="animate-slow-marquee whitespace-nowrap">
+                <h1 class="text-4xl font-bold inline-block">Welcome to PrimeData Consulting Group</h1>
+            </div>
+        </div>
+
+        <!-- HERO CARD -->
+        <div class="w-full flex flex-col justify-center">
+
+            <!-- Tagline -->
+            <p class="mt-4 text-lg font-bold mb-8">
+                Smart Data. Smarter Decisions.
+            </p>
+
+            <!-- Hero Card -->
+            <section class="hero bg-white bg-opacity-90 text-gray-900 py-8 px-6 rounded-lg shadow w-full text-left">
+                <h1 class="text-3xl font-bold mb-4">Unlock the Power of Data for Your Organization</h1>
+                <p class="text-xl mb-6">Analytics | AI | Research Solutions</p>
+
+                <a href="{% url 'services' %}" 
+                   class="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700">
+                   Learn More
+                </a>
+
+                <a href="{% url 'connect' %}" 
+                   class="ml-4 bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700">
+                   Connect with Us
+                </a>
+            </section>
+
+        </div>
+
+        <!-- TARGET CLIENTS SECTION -->
+        <section class="mt-6">
+            <h2 class="text-3xl font-bold mb-6 text-white">Who We Work With</h2>
+            <p class="mt-4 text-lg font-bold mb-8 text-white">
+                Are you looking to transform your organization using data? Select your category:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Private Sector -->
+                <div class="bg-white bg-opacity-90 p-6 rounded-lg shadow hover:shadow-xl transition text-gray-900">
+                    <h3 class="text-xl font-semibold mb-2">Private Sector</h3>
+                    <a href="{% url 'services' %}" class="text-blue-600 font-semibold hover:underline">
+                        Explore Solutions →
+                    </a>
+                </div>
+
+                <!-- Academic & Research -->
+                <div class="bg-white bg-opacity-90 p-6 rounded-lg shadow hover:shadow-xl transition text-gray-900">
+                    <h3 class="text-xl font-semibold mb-2">Academic & Research Institutions</h3>
+                    <a href="{% url 'services' %}" class="text-blue-600 font-semibold hover:underline">
+                        Explore Solutions →
+                    </a>
+                </div>
+
+                <!-- NGOs -->
+                <div class="bg-white bg-opacity-90 p-6 rounded-lg shadow hover:shadow-xl transition text-gray-900">
+                    <h3 class="text-xl font-semibold mb-2">NGOs & Development Partners</h3>
+                    <a href="{% url 'services' %}" class="text-blue-600 font-semibold hover:underline">
+                        Explore Solutions →
+                    </a>
+                </div>
+
+                <!-- Government -->
+                <div class="bg-white bg-opacity-90 p-6 rounded-lg shadow hover:shadow-xl transition text-gray-900">
+                    <h3 class="text-xl font-semibold mb-2">Government Institutions</h3>
+                    <a href="{% url 'services' %}" class="text-blue-600 font-semibold hover:underline">
+                        Explore Solutions →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<style>
+@keyframes slowMarquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+.animate-slow-marquee {
+    display: inline-block;
+    animation: slowMarquee 30s linear infinite;
+}
+</style>
+
+{% endblock %}

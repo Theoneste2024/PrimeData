@@ -1,0 +1,104 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}About — PrimeData{% endblock %}
+
+{% block content %}
+<!-- Main About Background -->
+<div class="about-bg bg-cover bg-center" style="background-image: url('{% static 'Image/kigali.jpg' %}');">
+
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+    <!-- Overview Section -->
+    <section id="overview" class="mb-16">
+        <h1 class="text-4xl font-bold mb-6 text-white">Overview</h1>
+        <p class="text-lg leading-relaxed text-white mb-6">
+            PrimeData Consulting Group is a data-driven consulting firm founded by young Rwandan professionals
+            passionate about transforming organizations through analytics, artificial intelligence, and
+            evidence-based decision-making.
+        </p>
+        <p class="text-lg leading-relaxed text-white mb-6">
+            We combine advanced statistical expertise, data science, and information system innovation to help
+            businesses, government institutions, and organizations unlock the true value of their data for
+            strategic growth and sustainable impact.
+        </p>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision" class="mb-16">
+        <h2 class="text-2xl font-semibold mb-4 text-white">Our Vision</h2>
+        <p class="text-gray-200 text-lg mb-6">
+            To become Africa’s leading hub for data science, AI solutions, and research excellence.
+        </p>
+        <h2 class="text-2xl font-semibold mb-4 text-white">Our Mission</h2>
+        <p class="text-gray-200 text-lg mb-6">
+            To empower organizations with actionable insights through high-quality analytics and innovative
+            digital solutions.
+        </p>
+    </section>
+
+    <!-- Core Values Section -->
+    <section id="values" class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 text-white">Core Values</h2>
+        <ul class="text-lg text-gray-200 list-disc pl-6 space-y-2">
+            <li><strong>Integrity:</strong> We deliver trustworthy and ethical data solutions.</li>
+            <li><strong>Excellence:</strong> We strive for quality and innovation in every project.</li>
+            <li><strong>Collaboration:</strong> We partner with clients to co-create impactful solutions.</li>
+            <li><strong>Innovation:</strong> We embrace new technologies and creative problem-solving.</li>
+            <li><strong>Impact:</strong> We turn data into actionable insights that drive real change.</li>
+        </ul>
+    </section>
+
+</div> <!-- /max-width wrapper -->
+</div> <!-- /about-bg -->
+
+<!-- Team Section (White Background) -->
+<section id="team" class="bg-white py-16">
+        <h2 class="text-3xl font-bold mb-6 text-center">Our Team</h2>
+
+        <!-- Founders Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
+
+            <!-- MD & Founder -->
+            <div class="text-center">
+                <img src="{% static 'Image/Theoneste.jpg' %}" alt="Theoneste"
+                     class="mx-auto w-40 h-40 rounded-full object-cover mb-4">
+                <p class="text-xl font-bold">Theoneste</p>
+                <p class="text-gray-600">MD & CO-Founder</p>
+            </div>
+
+            <!-- COO & Founder -->
+            <div class="text-center">
+                <img src="{% static 'Image/Robert.jpg' %}" alt="Robert"
+                     class="mx-auto w-40 h-40 rounded-full object-cover mb-4">
+                <p class="text-xl font-bold">Robert</p>
+                <p class="text-gray-600">COO & CO-Founder</p>
+            </div>
+
+        </div>
+
+        <!-- Other Team Members -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Example Member -->
+            <div class="text-center">
+                <p class="font-semibold mb-2">Operations & Administration</p>
+                <img src="{% static 'Image/Theoneste.jpg' %}" alt="Team Member"
+                     class="mx-auto w-32 h-32 rounded-full object-cover mb-2">
+                <p class="text-lg font-medium">Team Member</p>
+            </div>
+            <div class="text-center">
+                <p class="font-semibold mb-2">Data Analyst</p>
+                <img src="{% static 'Image/Theoneste.jpg' %}" alt="Team Member"
+                     class="mx-auto w-32 h-32 rounded-full object-cover mb-2">
+                <p class="text-lg font-medium">Team Member</p>
+            </div>
+            <div class="text-center">
+                <p class="font-semibold mb-2">Capacity Building Specialist</p>
+                <img src="{% static 'Image/Theoneste.jpg' %}" alt="Team Member"
+                     class="mx-auto w-32 h-32 rounded-full object-cover mb-2">
+                <p class="text-lg font-medium">Team Member</p>
+            </div>
+            <!-- Add other members as needed -->
+        </div>
+</section>
+{% endblock %}

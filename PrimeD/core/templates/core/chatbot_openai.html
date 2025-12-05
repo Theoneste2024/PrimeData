@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with PrimeData</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+<div class="w-full max-w-md bg-white rounded-xl shadow-lg flex flex-col">
+    <!-- Header -->
+    <div class="bg-blue-600 text-white font-bold p-4 rounded-t-xl text-center">
+        Chat with PrimeData
+    </div>
+
+    <!-- Chat messages -->
+    <div id="chat-messages" class="p-4 flex-1 overflow-y-auto space-y-2 h-96">
+        <div class="italic text-gray-500">Hi! Ask me about our services.</div>
+    </div>
+
+    <!-- Input area -->
+    <div class="flex p-4 gap-2 border-t">
+        <textarea id="chat-input" rows="1"
+                  class="flex-1 border rounded-xl p-2 resize-none focus:outline-none"
+                  placeholder="Type your message..."></textarea>
+        <button id="chat-send" class="bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700">
+            Send
+        </button>
+    </div>
+</div>
+
+<script>
+const chatMessages = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+const chatSend = document.getElementById('chat-send');
+
+async function sendMessage() {
+    const msg = chatInput.value.trim();
+    if (!msg) return;
+    chatInput.value = '';
+
+    // Add user bubble
+    const userBubble = document.createElement('div');
+    userBubble.className = 'self-end bg-blue-500 text-white px-3 py-1 rounded-2xl max-w-[80%]';
+    userBubble.textContent = msg;
+    chatMessages.appendChild(userBubble);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // Typing indicator
+    const typing = document.createElement('div');
+    typing.className = 'self-start bg-gray-200 px-3 py-1 rounded-2xl max-w-[80%] italic text-gray-700';
+    typing.textContent = 'Typing...';
+    chatMessages.appendChild(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+        const response = await fetch("{% url 'chatbot_api' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ message: msg })
+        });
+        const data = await response.json();
+        chatMessages.removeChild(typing);
+
+        const botBubble = document.createElement('div');
+        botBubble.className = 'self-start bg-gray-200 px-3 py-1 rounded-2xl max-w-[80%]';
+        botBubble.innerHTML = data.reply ? data.reply.replace(/\n/g, '<br>') : 'Sorry, no response.';
+        chatMessages.appendChild(botBubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    } catch (err) {
+        chatMessages.removeChild(typing);
+        const errorBubble = document.createElement('div');
+        errorBubble.className = 'self-start bg-red-200 px-3 py-1 rounded-2xl max-w-[80%] text-red-700';
+        errorBubble.textContent = 'Error connecting to server.';
+        chatMessages.appendChild(errorBubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+}
+
+// Send on button click
+chatSend.addEventListener('click', sendMessage);
+
+// Send on Enter key
+chatInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+</script>
+</body>
+</html>

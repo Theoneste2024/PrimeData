@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+    <!-- Team Section -->
+    <section id="team" class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 text-center">Our Team</h2>
+
+        <!-- Founders Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
+
+            <!-- CEO & Founder -->
+            <div class="text-center">
+                <img src="{% static 'Image/Theoneste.jpg' %}" alt="Theoneste"
+                     class="mx-auto w-40 h-40 rounded-full object-cover mb-4">
+                <p class="text-xl font-bold">Theoneste</p>
+                <p class="text-white-600">CEO & Founder</p>
+            </div>
+
+            <!-- COO & Founder -->
+            <div class="text-center">
+                <img src="{% static 'Image/Robert.jpg' %}" alt="Robert"
+                     class="mx-auto w-40 h-40 rounded-full object-cover mb-4">
+                <p class="text-xl font-bold">Robert</p>
+                <p class="text-white-600">COO & Founder</p>
+            </div>
+
+        </div>
+
+        <!-- Other Team Members -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Example Member -->
+            <div class="text-center">
+                <p class="font-semibold mb-2">Operations & Administration</p>
+                <img src="{% static 'Image/Theoneste.jpg' %}" alt="Team Member"
+                     class="mx-auto w-32 h-32 rounded-full object-cover mb-2">
+                <p class="text-lg font-medium">Team Member</p>
+            </div>
+            <div class="text-center">
+                <p class="font-semibold mb-2">Data Analyst</p>
+                <img src="{% static 'Image/Theoneste.jpg' %}" alt="Team Member"
+                     class="mx-auto w-32 h-32 rounded-full object-cover mb-2">
+                <p class="text-lg font-medium">Team Member</p>
+            </div>
+            <div class="text-center">
+                <p class="font-semibold mb-2">Capacity Building Specialist</p>
+                <img src="{% static 'Image/Theoneste.jpg' %}" alt="Team Member"
+                     class="mx-auto w-32 h-32 rounded-full object-cover mb-2">
+                <p class="text-lg font-medium">Team Member</p>
+            </div>
+            <!-- Add other members as needed -->
+        </div>
+    </section>
+</div>
+
+{% endblock %}

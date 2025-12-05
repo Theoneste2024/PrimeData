@@ -1,0 +1,206 @@
+---
+title: "App"
+author: "Theoneste2024"
+date: "2025-11-02"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+install.packages("shiny", repos = "https://cloud.r-project.org/")
+```
+
+```{r}
+install.packages("DT", repos = "https://cloud.r-project.org/")
+
+```
+
+```{r}
+# app.R — PrimeData Consulting Group Website (R Shiny)
+# ---- Packages ----
+library(shiny)
+library(bslib)
+library(DT)
+library(plotly)
+```
+
+```{r}
+# ---- Packages ----
+# ---- Theme ----
+prime_theme <- bs_theme(
+  version = 5,
+  bootswatch = "flatly",
+  primary = "#0E4DA4",   # Prime deep blue
+  secondary = "#00A65A", # Accent green
+  base_font = font_google("Inter"),
+  heading_font = font_google("Poppins")
+)
+
+# ---- Reusable UI bits ----
+hero <- function() {
+  tags$div(
+    class = "p-4 p-md-5 mb-4 rounded-3",
+    style = "background: url('hero.jpg') center/cover no-repeat; min-height: 260px; display:flex; align-items:center;",
+    tags$div(
+      class = "col-lg-8",
+      # Main Title: smaller, bold, black
+      tags$h1(
+        "PrimeData Consulting Group",
+        style = "font-size: 2rem; font-weight: bold; color: #000000;"
+      ),
+      # Subtitle: smaller, bold, black
+      tags$p(
+        "Smart Data. Smarter Decisions.",
+        style = "font-size: 1.2rem; font-weight: bold; color: #000000; margin-top: 10px;"
+      )
+      # Optional button
+      # tags$a(href = "#contact", class = "btn btn-light btn-lg", "Talk to Us")
+    )
+  )
+}
+
+footer <- function() {
+  tags$footer(
+    class = "text-center text-muted mt-5 pt-4 pb-5",
+    HTML("© ", format(Sys.Date(), "%Y"), " PrimeData Consulting Group · Kigali, Rwanda · ",
+         "<a href='mailto:primedata.consulting.group@gmail.com'>primedata.consulting.group@gmail.com</a>")
+  )
+}
+
+# ---- Sample Data/Plot for Portfolio Demo ----
+set.seed(1)
+demo_df <- data.frame(
+  Sector = rep(c("Finance", "Telecom", "Agriculture", "Health"), each = 10),
+  Month = rep(1:10, times = 4),
+  Value = round(runif(40, 50, 100), 1)
+)
+
+# ---- UI ----
+ui <- page_navbar(
+  title = tags$div(
+    tags$img(src = "C:\\Users\\user\\Downloads\\_Q8A7938.JPG", height = 45, class = "me-2"),
+    tags$span("PrimeData Consulting Group")
+  ),
+  theme = prime_theme,
+  navbar_options = navbar_options(collapsible = TRUE),
+
+  # --- Home ---
+  nav_panel("Home",
+    hero(),
+    layout_columns(
+      col_widths = c(6, 6),
+      card(
+        card_header("About Us"),
+        p("PrimeData Consulting Group is a professional data and technology consultancy delivering ",
+          strong("strategic insights, analytics solutions, and intelligent systems"),
+          " to organizations across Africa."
+        ),
+        p("We help institutions transform complex data into actionable knowledge — enabling smarter decisions, improved performance, and sustainable growth.")
+      ),
+      card(
+        card_header("What We Do"),
+        tags$ul(
+          tags$li("Data Analytics & Business Intelligence"),
+          tags$li("Artificial Intelligence & Automation"),
+          tags$li("Research, Evaluation & Policy Consulting"),
+          tags$li("Information Systems & Integration"),
+          tags$li("Capacity Building & Training")
+        )
+      )
+    )
+  ),
+
+  # --- Portfolio ---
+  nav_panel("Portfolio",
+    layout_columns(
+      col_widths = c(6,6),
+      card(
+        card_header("Sector Performance"),
+        selectInput("sector", "Choose sector:", choices = unique(demo_df$Sector)),
+        plotlyOutput("plt")
+      ),
+      card(
+        card_header("Methodology & Case Snapshots"),
+        DTOutput("tbl"),
+        p(class = "mt-3 text-muted", "Replace sample data with anonymized case studies or public datasets.")
+      )
+    )
+  ),
+
+  # --- Contact ---
+  nav_panel("Contact",
+    id = "contact",
+    layout_columns(
+      col_widths = c(6,6),
+      card(
+        card_header("Get in Touch"),
+        p("We’d love to hear about your project or training needs."),
+        p(HTML("Email: <a href='mailto:i.theoneste.rw@gmail.com'>i.theoneste.rw@gmail.com</a>")),
+        p("Phone/WhatsApp: +250 785446324"),
+        p("Location: Kigali, Rwanda"),
+        p("LinkedIn: ",
+          a(
+            "Connect on LinkedIn",
+            href = "https://www.linkedin.com/in/theoneste-isezerano-559277285/",
+            target = "_blank"
+          )
+        )
+      ),
+      card(
+        card_header("Quick Message"),
+        p("Use a mailto link or embed a Google Form for messages."),
+        tags$a(
+          href = paste0(
+            "mailto:i.theoneste.rw@gmail.com",
+            "?subject=Inquiry%20from%20Website&body=Hi%20PrimeData%2C%20I%27m%20interested%20in..."
+          ),
+          class = "btn btn-primary btn-lg",
+          "Email Us"
+        ),
+        p(class = "mt-3 text-muted", "For robust forms (file uploads, etc.), use Google Forms or a backend API.")
+      )
+    )
+  )
+)
+
+# ---- Server ----
+server <- function(input, output, session) {
+
+  # Plotly chart for Portfolio
+  output$plt <- renderPlotly({
+    d <- subset(demo_df, Sector == input$sector)
+    plot_ly(
+      d,
+      x = ~Month,
+      y = ~Value,
+      type = 'scatter',
+      mode = 'lines+markers',
+      hoverinfo = 'text',
+      text = ~paste('Month', Month, 'Value', Value)
+    )
+  })
+
+  # Data table for Portfolio
+  output$tbl <- renderDT({
+    head(demo_df, 10)
+  }, options = list(pageLength = 5))
+
+}
+
+# ---- Run App ----
+shinyApp(ui, server)
+
+
+
+```
+
+```{r}
+setwd("D:/Theoneste.I/Theoneste.I/Theoneste.I/PrimeData")
+getwd()  # Confirm the working directory
+
+
+```
+

@@ -1,0 +1,79 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto p-8">
+
+    <h1 class="text-4xl font-bold text-center mb-6">Contact Us</h1>
+
+    <p class="text-lg text-gray-800 mb-8 text-center">
+        We’d love to hear from you! Reach out to discuss your data needs, consulting inquiries, or partnership opportunities.
+    </p>
+
+    {% if success %}
+        <div class="bg-green-100 text-green-800 p-4 mb-6 rounded text-center">
+            Thank you! Your message has been sent successfully.
+        </div>
+    {% endif %}
+
+    <!-- Contact Form -->
+    <form action="" method="POST" enctype="multipart/form-data" class="bg-white p-6 rounded shadow space-y-4">
+        {% csrf_token %}
+
+        <div>
+            <label for="name" class="block font-medium text-gray-700">Full Name</label>
+            <input type="text" id="name" name="full_name" placeholder="Your Name"
+                   class="mt-1 w-full border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div>
+            <label for="email" class="block font-medium text-gray-700">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com"
+                   class="mt-1 w-full border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div>
+            <label for="message" class="block font-medium text-gray-700">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Your message..."
+                      class="mt-1 w-full border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div>
+            <label for="uploaded_file" class="block font-medium text-gray-700">Upload Document or Photo</label>
+            <input type="file" id="uploaded_file" name="uploaded_file"
+                   class="mt-1 w-full border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div class="text-center">
+            <button type="submit"
+                    class="bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700">
+                Send Message
+            </button>
+        </div>
+    </form>
+
+    <!-- Contact Info -->
+    <div class="mt-10 text-center text-gray-700 space-y-2">
+        <p><strong>Location:</strong> Kigali, Rwanda</p>
+        <p>
+            <strong>Email:</strong> 
+            <a href="mailto:primedataconsultinggroup.rw@gmail.com" class="text-blue-600 hover:text-blue-800 font-semibold">
+                primedataconsultinggroup.rw@gmail.com
+            </a>
+        </p>
+        <p>
+            <strong>Email:</strong> 
+            <a href="mailto:i.theoneste.rw@gmail.com" class="text-blue-600 hover:text-blue-800 font-semibold">
+                i.theoneste.rw@gmail.com
+            </a>
+        </p>
+        <p><strong>Phone:</strong> +250 785446324</p>
+        <p>
+            <strong>WhatsApp:</strong> 
+            <a href="https://wa.me/250785446324" target="_blank" class="text-green-600 hover:text-green-800 font-semibold">
+                Chat with us
+            </a>
+        </p>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'core/base.html' %}
+{% block title %}Services - PrimeData Consulting Group{% endblock %}
+
+{% block content %}
+<section class="p-8">
+    <h2 class="text-4xl font-bold text-center mb-12">Our Services</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Left Column -->
+        <div class="space-y-6">
+            <div class="p-6 bg-white rounded shadow hover:shadow-lg transition">
+                <h3 class="font-semibold text-xl mb-2">
+                    <a href="{% url 'data_analytics' %}" class="hover:text-indigo-600">Data Analytics & Business Intelligence</a>
+                </h3>
+                <ul class="list-disc list-inside text-gray-700">
+                    <li>Advanced data analysis and visualization</li>
+                    <li>Business analytics for performance optimization</li>
+                    <li>Development of dashboards and decision-support systems (Power BI, Tableau).</li>
+                </ul>
+            </div>
+
+            <div class="p-6 bg-white rounded shadow hover:shadow-lg transition">
+                <h3 class="font-semibold text-xl mb-2">
+                    <a href="{% url 'ai_predictive' %}" class="hover:text-indigo-600">Artificial Intelligence & Predictive Modeling</a>
+                </h3>
+                <ul class="list-disc list-inside text-gray-700">
+                    <li>Machine learning model design & deployment</li>
+                    <li>AI automation and customer insights</li>
+                    <li>Predictive analytics for business forecasting and policy evaluation.</li>
+                </ul>
+            </div>
+
+            <div class="p-6 bg-white rounded shadow hover:shadow-lg transition">
+                <h3 class="font-semibold text-xl mb-2">
+                    <a href="{% url 'research_policy' %}" class="hover:text-indigo-600">Research, Evaluation & Policy Analysis</a>
+                </h3>
+                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                <li>Socio-economic research & impact assessments</li>
+                <li>Monitoring & Evaluation systems</li>
+                <li>Surveys and Censuses research methodology design and development</li>
+                <li>Support private sectors, NGOs, and government in evidence-based policy design</li>
+                <li>Development of data collection tools and digital survey instruments (Thunderbit, QuickTapSurvey, Fulcrum, CSpro, ODK, KoboToolbox, SurveyCTO, etc.)</li>
+                </ul>
+
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+            <div class="p-6 bg-white rounded shadow hover:shadow-lg transition">
+                <h3 class="font-semibold text-xl mb-2">
+                    <a href="{% url 'info_systems' %}" class="hover:text-indigo-600">Information Systems & Data Management</a>
+                </h3>
+                <ul class="list-disc list-inside text-gray-700">
+                    <li>Database design, cleaning, QA</li>
+                    <li>Data warehousing & reporting systems</li>
+                    <li>Digital transformation advisory</li>
+                </ul>
+            </div>
+
+            <div class="p-6 bg-white rounded shadow hover:shadow-lg transition">
+                <h3 class="font-semibold text-xl mb-2">
+                    <a href="{% url 'training_capacity' %}" class="hover:text-indigo-600">Training & Capacity Building</a>
+                </h3>
+                <ul class="list-disc list-inside text-gray-700">
+                <li>Training in data analytics/tools</li>
+                <li>Professional training programs in Data Science</li>
+                <li>AI & Machine Learning workshops</li>
+                <li>M&E and research methodology</li>
+                <li>Training in survey design, data collection, and digital tool use for research and project teams.</li>
+                </ul>
+
+            </div>
+
+            <div class="p-6 bg-white rounded shadow hover:shadow-lg transition">
+                <h3 class="font-semibold text-xl mb-2">
+                    <a href="{% url 'business_advisory' %}" class="hover:text-indigo-600">Business & Strategic Advisory</a>
+                </h3>
+                <ul class="list-disc list-inside text-gray-700">
+                    <li>Business intelligence consulting</li>
+                    <li>Operational data optimization</li>
+                    <li>Decision-support & forecasting</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto p-6">
+
+    <h1 class="text-5xl font-bold text-center mb-12">Insights</h1>
+
+    <p class="text-xl text-black-800 font-bold mb-12 text-center">
+        Explore our latest research, data analyses, and thought leadership articles.
+        Stay informed with trends and insights that drive smarter decisions.
+    </p>
+
+    <!-- Insights Grid: Single Column with more space -->
+    <div class="grid grid-cols-1 gap-12"> <!-- increased gap from 8 to 12 -->
+
+        <!-- Insight 1 -->
+        <div class="p-8 bg-white rounded shadow hover:shadow-lg transition duration-200">
+            <h3 class="font-bold text-2xl text-black mb-4">AI in Business</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                Learn how artificial intelligence can transform operations, improve efficiency, and create predictive insights.
+            </p>
+            <a href="#" class="text-indigo-600 font-semibold hover:underline">Read More</a>
+        </div>
+
+        <!-- Insight 2 -->
+        <div class="p-8 bg-white rounded shadow hover:shadow-lg transition duration-200">
+            <h3 class="font-bold text-2xl text-black mb-4">Data Analytics Strategies</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                Discover advanced techniques in data analytics that help organizations unlock actionable insights from complex datasets.
+            </p>
+            <a href="#" class="text-indigo-600 font-semibold hover:underline">Read More</a>
+        </div>
+
+        <!-- Insight 3 -->
+        <div class="p-8 bg-white rounded shadow hover:shadow-lg transition duration-200">
+            <h3 class="font-bold text-2xl text-black mb-4">Policy Evaluation & Impact</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                Explore our evidence-based studies on policy implementation and socio-economic impact assessments.
+            </p>
+            <a href="#" class="text-indigo-600 font-semibold hover:underline">Read More</a>
+        </div>
+
+        <!-- Insight 4 -->
+        <div class="p-8 bg-white rounded shadow hover:shadow-lg transition duration-200">
+            <h3 class="font-bold text-2xl text-black mb-4">Cloud & Data Systems</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                Insights on cloud migration, database optimization, and building robust digital infrastructures.
+            </p>
+            <a href="#" class="text-indigo-600 font-semibold hover:underline">Read More</a>
+        </div>
+
+        <!-- Insight 5 -->
+        <div class="p-8 bg-white rounded shadow hover:shadow-lg transition duration-200">
+            <h3 class="font-bold text-2xl text-black mb-4">Capacity Building</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                Our research and best practices in training professionals on data analytics, AI, and research methodologies.
+            </p>
+            <a href="#" class="text-indigo-600 font-semibold hover:underline">Read More</a>
+        </div>
+
+        <!-- Insight 6 -->
+        <div class="p-8 bg-white rounded shadow hover:shadow-lg transition duration-200">
+            <h3 class="font-bold text-2xl text-black mb-4">Business Intelligence Tools</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                Learn how dashboards, reporting systems, and visualization tools empower better business decisions.
+            </p>
+            <a href="#" class="text-indigo-600 font-semibold hover:underline">Read More</a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
